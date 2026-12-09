@@ -118,3 +118,26 @@ for entry in data['plugins']:
 " || fail "marketplace.json validation failed"
 
 echo "PASS: codex skill sync validation succeeded"
+
+echo "Checking essay-coach references in the generated skill"
+python3 - "$CLAUDE_DIR/skills/ruth-essay-coach" \
+  "$OUT_SKILLS/ruth-essay-coach" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+resources = list((source / "references").rglob("*.md"))
+if not resources:
+    sys.exit("Missing essay-coach reference documents")
+for original in resources:
+    copied = target / original.relative_to(source)
+    if not copied.is_file() or copied.read_bytes() != original.read_bytes():
+        sys.exit(f"Missing or stale essay-coach reference: {copied}")
+for document in [target / "SKILL.md", *(target / "references").rglob("*.md")]:
+    for link in re.findall(r"\]\(([^)]+)\)", document.read_text()):
+        if not link.startswith(("https://", "http://", "#")):
+            if not (document.parent / link).is_file():
+                sys.exit(f"Broken bundled reference in {document}: {link}")
+print("PASS: essay-coach references are complete and resolve in the generated skill")
+PY

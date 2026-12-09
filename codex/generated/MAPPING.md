@@ -7,6 +7,7 @@ Do not edit generated files by hand.
 
 - `claude/skills/create-pr/SKILL.md` -> `codex/generated/skills/create-pr/SKILL.md`
 - `claude/skills/resolve-conflicts/SKILL.md` -> `codex/generated/skills/resolve-conflicts/SKILL.md`
+- `claude/skills/ruth-essay-coach/SKILL.md` -> `codex/generated/skills/ruth-essay-coach/SKILL.md`
 - `claude/skills/update-pr/SKILL.md` -> `codex/generated/skills/update-pr/SKILL.md`
 - `claude/plugins/gdocs/skills/read/SKILL.md` -> `codex/generated/skills/gdocs-read/SKILL.md`
 - `claude/plugins/handoff/skills/read/SKILL.md` -> `codex/generated/skills/handoff-read/SKILL.md`

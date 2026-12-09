@@ -63,6 +63,20 @@ write_skill() {
     strip_frontmatter "$source_file"
   } > "$OUT_SKILLS/$target_slug/SKILL.md"
 
+  # Relative helpers and references must work from the generated skill too.
+  python3 - "$(dirname "$source_file")" "$OUT_SKILLS/$target_slug" <<'PY'
+import shutil
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+for name in ("scripts", "references", "assets", "agents"):
+    resource = source / name
+    if resource.is_dir():
+        shutil.copytree(resource, target / name,
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+PY
+
   echo "- \`$rel_source\` -> \`codex/generated/skills/$target_slug/SKILL.md\`" >> "$MAP_FILE"
 }
 
