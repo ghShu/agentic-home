@@ -243,6 +243,29 @@ Conventions are documented in `$KB_HOME/KNOWLEDGE.md` (seeded from `claude/plugi
 
 `/kb:query` also cross-references session history automatically — if you ask the KB a question, it surfaces relevant past discussions alongside wiki articles.
 
+## Kindergarten essay coaching
+
+[`ruth-essay-coach`](claude/skills/ruth-essay-coach/SKILL.md) helps a family develop kindergarten application answers through focused questions and concrete revisions.
+It includes six writing guidelines, Ruth's family charter with research references, and optional school-specific review using official sources.
+The coach flags genuine tensions with a school's philosophy while keeping the family's own values central.
+
+Use `/ruth-essay-coach --school nueva` in Claude Code or `$ruth-essay-coach --school nueva` in Codex, followed by the application question and a draft or story notes.
+Omit the school argument for a family-focused review; other school names and official URLs are also accepted.
+
+To install only this skill, run the following from the repository root:
+
+```bash
+mkdir -p "$HOME/.claude/skills" "$HOME/.codex/skills"
+cp -R claude/skills/ruth-essay-coach "$HOME/.claude/skills/"
+cp -R claude/skills/ruth-essay-coach "$HOME/.codex/skills/"
+```
+
+The existing `install.sh` workflow also installs the skill through the repository's normal skill links.
+Copy the entire folder so its reference documents remain available.
+For another family, supply that child's details and your own charter with `--values /path/to/your-values.md`; Ruth's charter is an example, not a substitute for your priorities.
+Optional local configuration in `~/.config/ruth-essay-coach/context.json` can locate private documents without putting them in the repository.
+See [context and school sources](claude/skills/ruth-essay-coach/references/context-and-schools.md) for the supported fields and source-isolation rules.
+
 ## Customization
 
 **Edit `CLAUDE.md`** to change the global coding rules Claude follows.
